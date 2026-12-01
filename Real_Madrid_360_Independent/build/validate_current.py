@@ -35,6 +35,23 @@ def main(out_path):
                 f"Validation failed: stale fallback news id still present: {removed_id}"
             )
 
+    from pathlib import Path
+    dist = Path(out_path)
+    feed = Path(root) / "site" / "feed"
+    tables = json.loads((feed / "tables.json").read_text())
+    matches = json.loads((feed / "matches.json").read_text())
+    meta = json.loads((dist / "data-1.js").read_text().split("window.RM360_DATA=", 1)[1].strip().rstrip(";"))
+    table_js = (dist / "data-2.js").read_text()
+    liga = json.loads(table_js.split("d.liga=", 1)[1].split(";d.ucl=", 1)[0])
+    ucl = json.loads(table_js.split(";d.ucl=", 1)[1].split(";})", 1)[0])
+    if meta["matches"] != matches["matches"] or liga != tables["liga"] or ucl != tables["ucl"]:
+        raise RuntimeError("Bundled sports data differs from verified feed")
+    if meta["tablesUpdatedAt"] != tables["updatedAt"] or meta["dataSource"] != tables.get("source", "SportRadar"):
+        raise RuntimeError("Bundled attribution or freshness differs from feed")
+    for name in ("matches.json", "tables.json"):
+        if json.loads((dist / "feed" / name).read_text()) != json.loads((feed / name).read_text()):
+            raise RuntimeError("Published feed differs: " + name)
+    print("VALIDATION OK: bundled fixtures, standings, attribution and published feed match")
     print("VALIDATION OK: current squad-status data matches overrides")
 
 
