@@ -1,0 +1,286 @@
+{
+  "PD": {
+    "77": {
+      "tables": "ATH",
+      "matches": "ATH",
+      "arabic": "أتلتيك بلباو"
+    },
+    "78": {
+      "tables": "ATM",
+      "matches": "ATM",
+      "arabic": "أتلتيكو مدريد"
+    },
+    "79": {
+      "tables": "OSA",
+      "matches": "OSA",
+      "arabic": "أوساسونا"
+    },
+    "80": {
+      "tables": "ESP",
+      "matches": "ESP",
+      "arabic": "إسبانيول"
+    },
+    "81": {
+      "tables": "BAR",
+      "matches": "BAR",
+      "arabic": "برشلونة"
+    },
+    "82": {
+      "tables": "GET",
+      "matches": "GET",
+      "arabic": "خيتافي"
+    },
+    "84": {
+      "tables": "MGA",
+      "matches": "MCF",
+      "arabic": "ملقة"
+    },
+    "86": {
+      "tables": "RMA",
+      "matches": "RMA",
+      "arabic": "ريال مدريد"
+    },
+    "87": {
+      "tables": "RAY",
+      "matches": "RVC",
+      "arabic": "رايو فاييكانو"
+    },
+    "88": {
+      "tables": "LEV",
+      "matches": "LEV",
+      "arabic": "ليفانتي"
+    },
+    "90": {
+      "tables": "BET",
+      "matches": "RBB",
+      "arabic": "ريال بيتيس"
+    },
+    "92": {
+      "tables": "RSO",
+      "matches": "RSO",
+      "arabic": "ريال سوسيداد"
+    },
+    "94": {
+      "tables": "VIL",
+      "matches": "VIL",
+      "arabic": "فياريال"
+    },
+    "95": {
+      "tables": "VAL",
+      "matches": "VCF",
+      "arabic": "فالنسيا"
+    },
+    "263": {
+      "tables": "ALA",
+      "matches": "ALA",
+      "arabic": "ديبورتيفو ألافيس"
+    },
+    "285": {
+      "tables": "ELC",
+      "matches": "ELC",
+      "arabic": "إلتشي"
+    },
+    "558": {
+      "tables": "CEL",
+      "matches": "RCC",
+      "arabic": "سيلتا فيغو"
+    },
+    "559": {
+      "tables": "SEV",
+      "matches": "SEV",
+      "arabic": "إشبيلية"
+    },
+    "560": {
+      "tables": "DEP",
+      "matches": "DEP",
+      "arabic": "ديبورتيفو لاكورونيا"
+    },
+    "5335": {
+      "tables": "RAC",
+      "matches": "RAC",
+      "arabic": "راسينغ سانتاندير"
+    }
+  },
+  "CL": {
+    "4": {
+      "tables": "BVB",
+      "matches": "BVB",
+      "arabic": "بوروسيا دورتموند"
+    },
+    "5": {
+      "tables": "BMU",
+      "matches": "BMU",
+      "arabic": "بايرن ميونخ"
+    },
+    "10": {
+      "tables": "VFB",
+      "matches": "VFB",
+      "arabic": "شتوتغارت"
+    },
+    "57": {
+      "tables": "ARS",
+      "matches": "ARS",
+      "arabic": "آرسنال"
+    },
+    "58": {
+      "tables": "AVL",
+      "matches": "AVL",
+      "arabic": "أستون فيلا"
+    },
+    "64": {
+      "tables": "LFC",
+      "matches": "LFC",
+      "arabic": "ليفربول"
+    },
+    "65": {
+      "tables": "MCI",
+      "matches": "MCI",
+      "arabic": "مانشستر سيتي"
+    },
+    "66": {
+      "tables": "MUN",
+      "matches": "MUN",
+      "arabic": "مانشستر يونايتد"
+    },
+    "78": {
+      "tables": "ATM",
+      "matches": "ATM",
+      "arabic": "أتلتيكو مدريد"
+    },
+    "81": {
+      "tables": "BAR",
+      "matches": "BAR",
+      "arabic": "برشلونة"
+    },
+    "86": {
+      "tables": "RMA",
+      "matches": "RMA",
+      "arabic": "ريال مدريد"
+    },
+    "90": {
+      "tables": "RBB",
+      "matches": "RBB",
+      "arabic": "ريال بيتيس"
+    },
+    "94": {
+      "tables": "VIL",
+      "matches": "VIL",
+      "arabic": "فياريال"
+    },
+    "100": {
+      "tables": "ROM",
+      "matches": "ROM",
+      "arabic": "روما"
+    },
+    "108": {
+      "tables": "INT",
+      "matches": "INT",
+      "arabic": "إنتر ميلان"
+    },
+    "113": {
+      "tables": "NAP",
+      "matches": "NAP",
+      "arabic": "نابولي"
+    },
+    "498": {
+      "tables": "SPO",
+      "matches": "SPO",
+      "arabic": "سبورتينغ لشبونة"
+    },
+    "503": {
+      "tables": "FCP",
+      "matches": "FCP",
+      "arabic": "بورتو"
+    },
+    "521": {
+      "tables": "LIL",
+      "matches": "LIL",
+      "arabic": "ليل"
+    },
+    "524": {
+      "tables": "PSG",
+      "matches": "PSG",
+      "arabic": "باريس سان جيرمان"
+    },
+    "546": {
+      "tables": "RCL",
+      "matches": "RCL",
+      "arabic": "لانس"
+    },
+    "610": {
+      "tables": "GAL",
+      "matches": "GAL",
+      "arabic": "غلطة سراي"
+    },
+    "613": {
+      "tables": "FEN",
+      "matches": "FEN",
+      "arabic": "فنربخشة"
+    },
+    "674": {
+      "tables": "PSV",
+      "matches": "PSV",
+      "arabic": "آيندهوفن"
+    },
+    "675": {
+      "tables": "FEY",
+      "matches": "FEY",
+      "arabic": "فينورد"
+    },
+    "721": {
+      "tables": "RBL",
+      "matches": "RBL",
+      "arabic": "لايبزيغ"
+    },
+    "851": {
+      "tables": "BRU",
+      "matches": "BRU",
+      "arabic": "كلوب بروج"
+    },
+    "930": {
+      "tables": "SLA",
+      "matches": "SLA",
+      "arabic": "سلافيا براغ"
+    },
+    "1887": {
+      "tables": "SHA",
+      "matches": "SHA",
+      "arabic": "شاختار دونيتسك"
+    },
+    "1899": {
+      "tables": "AEK",
+      "matches": "AEK",
+      "arabic": "أيك أثينا"
+    },
+    "2016": {
+      "tables": "LASK",
+      "matches": "LASK",
+      "arabic": "لاسك لينز"
+    },
+    "5720": {
+      "tables": "VIK",
+      "matches": "VIK",
+      "arabic": "فايكينغ"
+    },
+    "5721": {
+      "tables": "BOG",
+      "matches": "BOG",
+      "arabic": "بودو غليمت"
+    },
+    "7397": {
+      "tables": "COM",
+      "matches": "COM",
+      "arabic": "كومو"
+    },
+    "7509": {
+      "tables": "SLO",
+      "matches": "SLO",
+      "arabic": "سلوفان براتيسلافا"
+    },
+    "10233": {
+      "tables": "SBH",
+      "matches": "SBH",
+      "arabic": "صباح"
+    }
+  }
+}
