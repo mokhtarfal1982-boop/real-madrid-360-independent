@@ -223,6 +223,29 @@ def main(out_path):
             m["notes"] = OPPONENT_NOTES[mid]
         matches.append(m)
     meta = {"version": 1, "updatedAt": UPDATED_AT, "dataSource": "SportRadar", "coach": "جوزيه مورينيو", "matches": matches}
+    # Bundle the verified feed, not the historical hard-coded snapshot.
+    from pathlib import Path
+    from datetime import datetime
+    root = Path(__file__).resolve().parents[1]
+    feed = root / "site" / "feed"
+    ft = json.loads((feed / "tables.json").read_text())
+    fm = json.loads((feed / "matches.json").read_text())
+    assert ft["schema"] == "rm360-tables/1" and fm["schema"] == "rm360-matches/1"
+    assert len(ft["liga"]) == 20 and len(ft["ucl"]) == 36
+    assert 1 <= len(fm["matches"]) <= 90
+    import re
+    names = set(re.findall(r"(\w+):\s*\['", (root / "src/js/00-teams.js").read_text()))
+    for rows in (ft["liga"], ft["ucl"]):
+        assert len({r["t"] for r in rows}) == len(rows)
+        assert all(r["t"] in names and r["p"] == r["w"] + r["d"] + r["l"] for r in rows)
+        assert sum(r["w"] for r in rows) == sum(r["l"] for r in rows)
+    assert len({str(m["id"]) for m in fm["matches"]}) == len(fm["matches"])
+    assert all(m["h"] in names and m["a"] in names for m in fm["matches"])
+    liga, ucl = ft["liga"], ft["ucl"]
+    matches = fm["matches"]
+    meta.update(matches=matches, dataSource=ft.get("source", "SportRadar"),
+                tablesUpdatedAt=ft["updatedAt"], ligaUpdatedAt=ft.get("ligaUpdatedAt", ft["updatedAt"]),
+                uclUpdatedAt=ft.get("uclUpdatedAt", ft["updatedAt"]))
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     head = "/* Real Madrid 360 data. Maintained by Claude. Do not edit by hand. */\n"
     files = {

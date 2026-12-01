@@ -64,16 +64,6 @@
     add(box, z);
     var uneven = rows.some(function (r) { return rows.length && r.p !== rows[0].p; });
     if (kind === 'liga' && uneven) add(box, el('p', 'table-note', 'يختلف عدد المباريات بين بعض الأندية بسبب مباريات مؤجلة.'));
-    var sourceNote = el('p', 'table-note', 'المصدر: football-data.org');
-    add(box, sourceNote);
-    // The live feed sanitizer does not retain source metadata.
-    // Read the attribution directly from the same tables JSON.
-    R.fetchJSON('/feed/tables.json', 8000).then(function (data) {
-      if (!data || data.schema !== 'rm360-tables/1') return;
-      var source = typeof data.source === 'string' ? data.source :
-        data.source && typeof data.source.label === 'string' ? data.source.label : '';
-      source = source.trim();
-      if (source && source.length <= 100) sourceNote.textContent = 'المصدر: ' + source;
-    }).catch(function () {});
+    add(box, el('p', 'table-note', 'المصدر: ' + (D.dataSource || 'football-data.org')));
   };
 })(window.RM360);

@@ -79,7 +79,7 @@
   function cleanTables(j) {
     if (!j || j.schema !== 'rm360-tables/1') return null;
     var liga = cleanRows(j.liga, 'liga'), ucl = cleanRows(j.ucl, 'ucl');
-    return liga || ucl ? { liga: liga, ucl: ucl, t: when(j.updatedAt) } : null;
+    return liga || ucl ? { liga: liga, ucl: ucl, t: when(j.updatedAt), source: txt(j.source, 100), ligaTime: when(j.ligaUpdatedAt), uclTime: when(j.uclUpdatedAt) } : null;
   }
   function cleanAbsence(a) {
     if (!a || typeof a !== 'object') return null;
@@ -148,6 +148,9 @@
           if (tb.liga) D.liga = tb.liga;
           if (tb.ucl) D.ucl = tb.ucl;
           if (tb.t) D.tablesUpdatedAt = tb.t;
+          if (tb.source) D.dataSource = tb.source;
+          if (tb.ligaTime) D.ligaUpdatedAt = tb.ligaTime;
+          if (tb.uclTime) D.uclUpdatedAt = tb.uclTime;
           changed = true;
         }
         if (Array.isArray(idx.absences)) {
