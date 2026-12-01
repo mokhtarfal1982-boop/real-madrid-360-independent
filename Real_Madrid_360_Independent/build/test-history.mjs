@@ -73,7 +73,17 @@ for (const match of club.matches) {
 if (archive.checkedThrough === '2026-11-28') {
   const novemberDate = Date.parse('2026-11-28T09:00:00Z');
   const decemberDate = Date.parse('2026-11-29T09:00:00Z');
-  assert.equal(upcomingFixture(platform, club, novemberDate).a, 'ALA');
+  // Historical clock test must not treat a subsequently finished match as upcoming.
+  const alaves = platform.matches.find(m => String(m.id) === '72478740');
+  assert(alaves, 'Alaves fixture missing');
+  assert.equal(alaves.h, 'RMA');
+  assert.equal(alaves.a, 'ALA');
+  const historicalPlatform = { ...platform, matches: platform.matches.map(m => {
+    if (Date.parse(m.d) <= novemberDate) return m;
+    const { hs, as, goals, ...fixture } = m;
+    return fixture;
+  }) };
+  assert.equal(upcomingFixture(historicalPlatform, club, novemberDate).a, 'ALA');
   assert.equal(upcomingFixture({}, club, novemberDate).day, '2026-11-28');
   assert.equal(upcomingFixture(platform, club, decemberDate).day, '2026-12-02');
   assert.equal(upcomingFixture(platform, club, decemberDate).h, 'RSO');
