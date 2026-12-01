@@ -1,9 +1,11 @@
 name: RM360 Data Update
 on:
+  schedule:
+    - cron: '13 */2 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: Validate or publish to preview
+        description: Validate or publish verified data
         required: true
         default: dry-run
         type: choice
@@ -30,7 +32,7 @@ jobs:
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
   publish:
-    if: inputs.mode == 'publish' && github.ref_name == 'preview/frontend-aliases'
+    if: (github.event_name == 'schedule' && github.ref_name == 'main') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && (github.ref_name == 'main' || github.ref_name == 'preview/frontend-aliases'))
     permissions:
       contents: write
     runs-on: ubuntu-latest

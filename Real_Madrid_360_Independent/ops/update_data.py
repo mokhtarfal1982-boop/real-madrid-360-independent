@@ -106,7 +106,7 @@ if mode=='dry-run':
         summary('### '+p+'\n\n```diff\n'+''.join(difflib.unified_diff(Path(p).read_text().splitlines(True),s.splitlines(True)))+'\n```')
 elif mode=='publish':
     branch=os.environ['GITHUB_REF_NAME']
-    check(branch=='preview/frontend-aliases','Publish restricted to preview')
+    check(branch in ('main','preview/frontend-aliases'),'Publish restricted to approved branches')
     for attempt in range(2):
         git('fetch','origin',branch)
         git('rebase','origin/'+branch)
