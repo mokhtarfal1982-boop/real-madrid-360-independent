@@ -1,0 +1,38 @@
+name: RM360 Data Update
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Read-only mapping discovery
+        required: true
+        default: bootstrap
+        type: choice
+        options:
+          - bootstrap
+permissions:
+  contents: read
+concurrency:
+  group: rm360-data
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Real_Madrid_360_Independent
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Discover mappings without writing live files
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python3 ops/bootstrap.py
+      - name: Upload mapping evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rm360-bootstrap
+          path: ${{ runner.temp }}/rm360-bootstrap/
+          retention-days: 7
