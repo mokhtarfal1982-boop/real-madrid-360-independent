@@ -1,7 +1,12 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-11-27T14:02:53Z",
+  "updatedAt": "2026-12-02T08:24:00Z",
   "news": [
+    "items/20261202-referee-sociedad.json",
+    "items/20261202-alaves-referee-camera.json",
+    "items/20261202-sociedad-tactical-preview.json",
+    "items/20261202-bellingham-appeal.json",
+    "items/20261202-sociedad-availability.json",
     "items/20261127-official-alaves-squad.json",
     "items/20261127-trent-illness-mendy-return.json",
     "items/20261126-official-alaves-training.json",
