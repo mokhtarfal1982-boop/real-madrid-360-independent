@@ -27,6 +27,7 @@ def compute():
     tables={'schema':'rm360-tables/1','source':'football-data.org'}
     matches=[]
     dates=[]
+    overdue=[]
     for comp,kind,n in [('PD','liga',20),('CL','ucl',36)]:
         mp=mapping[comp]
         for v in mp.values():
@@ -37,6 +38,7 @@ def compute():
         finished=api('competitions/'+comp+'/matches?season=2026&status=FINISHED')['matches']
         check(finished and all(m['status']=='FINISHED' for m in finished),'Incomplete finished matches')
         check(len({m['id'] for m in finished})==len(finished),'Duplicate finished IDs')
+        finished_by_id={m['id']:m for m in finished}
         counts=Counter(str(m[k]['id']) for m in finished for k in ['homeTeam','awayTeam'])
         rows=[r for s in standings['standings'] if s['type']=='TOTAL' for r in s['table']]
         check(len(rows)==n and {str(r['team']['id']) for r in rows}==set(mp),'Incomplete standings '+comp)
@@ -70,6 +72,15 @@ def compute():
                 check((prior['c'],prior['h'],prior['a'])==(kind,h,a),'ID collision '+sid)
                 if fid not in ids: check(abs(stamp(prior['d'])-stamp(m['utcDate']))<=timedelta(hours=36),'ID collision date '+sid)
             ids[fid]=sid
+            # The competition's verified finished feed can lead the team fixture feed.
+            confirmed=finished_by_id.get(m['id'])
+            if confirmed:
+                check(confirmed['homeTeam']['id']==m['homeTeam']['id'] and confirmed['awayTeam']['id']==m['awayTeam']['id'],'Finished fixture identity mismatch '+fid)
+                if m['status']=='FINISHED':
+                    check(m['score']['fullTime']==confirmed['score']['fullTime'],'Conflicting final scores '+fid)
+                else:
+                    summary('Using competition FINISHED record for stale team fixture '+fid)
+                    m=confirmed
             status=m['status']
             check(status in ['FINISHED','TIMED','SCHEDULED','POSTPONED','SUSPENDED','IN_PLAY','PAUSED'],'Unknown status '+status)
             x=dict(id=sid,c=kind,d=ast(m['utcDate']),h=h,a=a,tc=status in ['FINISHED','TIMED','IN_PLAY','PAUSED'])
@@ -82,6 +93,8 @@ def compute():
                     check(len(prior['goals']['home'])==x['hs'] and len(prior['goals']['away'])==x['as'],'Goal minutes conflict')
                     x['goals']=prior['goals']
             elif prior and ('hs' in prior or 'goals' in prior): raise ValueError('Lost existing result '+sid)
+            if status in ['TIMED','IN_PLAY','PAUSED'] and stamp(x['d']) < datetime.now(timezone.utc)-timedelta(hours=5):
+                overdue.append(f'{fid}: {h}-{a} ({status}, kickoff {x["d"]})')
             matches.append(x)
     check(set(old)<= {m['id'] for m in matches},'Existing fixtures missing')
     check(len(matches)<=90 and len({m['id'] for m in matches})==len(matches),'ID collision or excess fixtures')
@@ -96,21 +109,23 @@ def compute():
     summary('Changed files: '+(', '.join(changes) or 'NO CHANGE'))
     for m in matches:
         if m['id'] in ['72478740','564855']: summary(str(m))
-    return changes
+    if overdue: summary('Unresolved overdue fixtures (no unverified score published): '+ '; '.join(overdue))
+    return changes, overdue
 def git(*args): subprocess.run(['git',*args],check=True)
 mode=sys.argv[1]
 if mode=='dry-run':
-    changes=compute()
+    changes, overdue=compute()
     import difflib
     for p,s in changes.items():
         summary('### '+p+'\n\n```diff\n'+''.join(difflib.unified_diff(Path(p).read_text().splitlines(True),s.splitlines(True)))+'\n```')
+    check(not overdue,'Overdue fixtures require source review: '+ '; '.join(overdue))
 elif mode=='publish':
     branch=os.environ['GITHUB_REF_NAME']
     check(branch in ('main','preview/frontend-aliases'),'Publish restricted to approved branches')
     for attempt in range(2):
         git('fetch','origin',branch)
         git('rebase','origin/'+branch)
-        changes=compute()
+        changes, overdue=compute()
         if not changes: break
         for p,s in changes.items(): Path(p).write_text(s)
         git('add','--',*changes)
@@ -121,4 +136,6 @@ elif mode=='publish':
         except subprocess.CalledProcessError:
             if attempt: raise
             git('reset','--hard','origin/'+branch)
+    # Publish other validated updates first, but do not mark stale results as a successful run.
+    check(not overdue,'Overdue fixtures require source review: '+ '; '.join(overdue))
 else: raise ValueError('Invalid mode')

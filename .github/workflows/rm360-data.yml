@@ -1,7 +1,13 @@
 name: RM360 Data Update
 on:
   schedule:
-    - cron: '13 */2 * * *'
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rm360-data.yml'
+      - 'Real_Madrid_360_Independent/ops/update_data.py'
+      - 'Real_Madrid_360_Independent/site/feed/index.json'
   workflow_dispatch:
     inputs:
       mode:
@@ -32,10 +38,11 @@ jobs:
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
   publish:
-    if: (github.event_name == 'schedule' && github.ref_name == 'main') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && (github.ref_name == 'main' || github.ref_name == 'preview/frontend-aliases'))
+    if: ((github.event_name == 'schedule' || github.event_name == 'push') && github.ref_name == 'main') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && (github.ref_name == 'main' || github.ref_name == 'preview/frontend-aliases'))
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: Real_Madrid_360_Independent
