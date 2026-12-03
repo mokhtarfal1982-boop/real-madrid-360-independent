@@ -1,26 +1,30 @@
 {
   "id": "20261202-referee-sociedad",
-  "title": "طاقم تحكيم سوسيداد: الكشف عن مساعد الفيديو",
-  "summary": "GOAL يذكر لويس ماريو ميّا مساعدًا لحكم الفيديو روبين أفالوس باريرا.",
+  "title": "طاقم تحكيم سوسيداد وريال مدريد — التعيين الرسمي الكامل",
+  "summary": "وثيقة الاتحاد الإسباني المؤرخة 30 نوفمبر تؤكد جميع أفراد الطاقم.",
   "body": [
-    "حكم الساحة خوسيه ماريا سانشيز مارتينيز، وحكم الفيديو روبين أفالوس باريرا، ومساعد الفيديو لويس ماريو ميّا وفق GOAL. لم تتوافر وثيقة التعيين الرسمية الكاملة أو أسماء المساعدين والحكم الرابع.",
-    "وفق AS، أمضى أفالوس سبعة مواسم في الدرجة الثانية ولم يدر مباراة في الأولى كحكم ساحة. لا يثبت ذلك عدم الكفاءة أو الانحياز. السجل التاريخي التفصيلي قيد التحقق."
+    "حكم الساحة: خوسيه ماريا سانشيز مارتينيز. المساعد الأول: راؤول كابانيرو. المساعد الثاني: خوان خوسيه لوبيز. الرابع: أنطونيو سانشيز.",
+    "VAR: روبين أفالوس باريرا. AVAR: لويس ماريو ميّا. المراقب: غوركا ساغويس. مراقب التلفزيون للحكم: ألبرتو أونديانو؛ للمساعد: ألفونسو باينا.",
+    "أشاد مورينيو بحكم الساحة عقب اللقاء. سجل كل حكم التاريخي والبطاقات والجزاءات وتدخلات الفيديو لم يستكمل؛ لا تُستنتج ميول من نتائج المباريات."
   ],
-  "category": "reliable",
+  "category": "official",
   "contentType": "news",
-  "certainty": "reliable",
-  "source": "GOAL",
-  "url": "https://www.goal.com/en/news/from-clasico-controversy-to-vinicius-fall-real-madrid-v-sociedad-referee-under-mourinho-s-microscope/bltd69713553668da37",
-  "date": "2026-12-02T08:24:00Z",
-  "publishedAt": "2026-12-02T08:24:00Z",
+  "certainty": "official",
+  "source": "الاتحاد الإسباني — وثيقة التعيين",
+  "url": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_23_adelantados.pdf?cb=86c907e4",
+  "date": "2026-12-03T04:00:00Z",
+  "publishedAt": "2026-12-03T04:00:00Z",
+  "publishedAtSaudi": "2026-12-03T07:00:00+03:00",
   "sources": [
     {
-      "label": "GOAL",
-      "url": "https://www.goal.com/en/news/from-clasico-controversy-to-vinicius-fall-real-madrid-v-sociedad-referee-under-mourinho-s-microscope/bltd69713553668da37"
+      "label": "الاتحاد الإسباني — وثيقة التعيين",
+      "name": "الاتحاد الإسباني — وثيقة التعيين",
+      "url": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_23_adelantados.pdf?cb=86c907e4"
     },
     {
-      "label": "AS",
-      "url": "https://as.com/futbol/primera/otra-designacion-que-molesta-al-madrid-f202612-n/"
+      "label": "ريال مدريد — مؤتمر ما بعد المباراة",
+      "name": "ريال مدريد — مؤتمر ما بعد المباراة",
+      "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/ruedas-de-prensa/rueda-de-prensa-mourinho-post-real-sociedad-rm-02-12-2026"
     }
   ]
 }
