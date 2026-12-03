@@ -1,7 +1,10 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-03T04:00:00Z",
+  "updatedAt": "2026-12-03T21:35:00Z",
   "news": [
+    "items/20261203-athletic-preparation.json",
+    "items/20261203-bilbao-availability.json",
+    "items/20261203-mahou-november-nominees.json",
     "items/20261203-sociedad-postmatch-analysis.json",
     "items/20261203-mourinho-post-sociedad.json",
     "items/20261203-sociedad-final-report.json",
@@ -491,10 +494,7 @@
   ],
   "absences": [
     "absences/raul-asencio.json",
-    "absences/rodrygo.json",
-    "absences/vinicius-junior.json",
-    "absences/ferland-mendy.json",
-    "absences/federico-valverde.json"
+    "absences/rodrygo.json"
   ],
   "notes": [
     "notes/72478640.json"
