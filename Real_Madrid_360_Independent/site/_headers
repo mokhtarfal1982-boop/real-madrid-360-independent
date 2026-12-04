@@ -1,0 +1,12 @@
+/feed/*
+  Cache-Control: no-store, max-age=0, must-revalidate
+/data-1.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+/data-2.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+/assets/07b-feed.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+/index.html
+  Cache-Control: no-cache, max-age=0, must-revalidate
+/
+  Cache-Control: no-cache, max-age=0, must-revalidate

@@ -4,6 +4,8 @@
   'use strict';
   var D = R.D;
   var BASES = ['/feed/', '/feed/'];
+  // Public first-party repository is an independent freshness fallback when Pages has not redeployed.
+  var VERIFIED_DATA = 'https://raw.githubusercontent.com/mokhtarfal1982-boop/real-madrid-360-independent/main/Real_Madrid_360_Independent/site/feed/';
   var CODE = /^[A-Z0-9]{2,4}$/, ID = /^[0-9]{4,12}$/, PATH = /^[a-z0-9][a-z0-9_\/.\-]{0,150}\.json$/;
 
   function int(v, max) { return typeof v === 'number' && isFinite(v) && v >= 0 && v <= max && Math.floor(v) === v; }
@@ -109,6 +111,18 @@
     return Object.keys(notes).length ? { id: id, notes: notes } : null;
   }
 
+  function freshest(a, b) {
+    if (!a || a.t === null) return b && b.t !== null ? b : null;
+    return b && b.t !== null && b.t > a.t ? b : a;
+  }
+  function retainsResults(candidate, previous) {
+    var ids = {};
+    candidate.forEach(function (m) { ids[String(m.id)] = m; });
+    return (previous || []).every(function (m) {
+      var x = ids[String(m.id)];
+      return !!x && (m.hs == null || m.as == null || (x.hs != null && x.as != null));
+    });
+  }
   function getAll(base, paths) {
     return Promise.all(paths.map(function (p) { return R.fetchJSON(base + p, 8000).catch(function () { return null; }); }));
   }
@@ -133,10 +147,14 @@
         okPath(idx.matches) ? R.fetchJSON(base + idx.matches, 8000).catch(function () { return null; }) : null,
         okPath(idx.tables) ? R.fetchJSON(base + idx.tables, 8000).catch(function () { return null; }) : null,
         getAll(base, pathList(idx.absences, 15)),
-        getAll(base, pathList(idx.notes, 6))
+        getAll(base, pathList(idx.notes, 6)),
+        R.fetchJSON(VERIFIED_DATA + 'matches.json', 8000).catch(function () { return null; }),
+        R.fetchJSON(VERIFIED_DATA + 'tables.json', 8000).catch(function () { return null; })
       ]).then(function (r) {
-        var changed = false, m = cleanMatches(r[0]), tb = cleanTables(r[1]);
-        if (m) { D.matches = m.list; changed = true; }
+        var changed = false, m = freshest(cleanMatches(r[0]), cleanMatches(r[4])), tb = freshest(cleanTables(r[1]), cleanTables(r[5]));
+        if (m && m.t >= (Date.parse(D.matchesUpdatedAt) || 0) && retainsResults(m.list, D.matches)) {
+          D.matches = m.list; D.matchesUpdatedAt = new Date(m.t).toISOString(); changed = true;
+        } else { m = null; }
         var notes = r[3].map(cleanNote).filter(Boolean);
         if (m || notes.length) {
           var byId = {};
@@ -145,12 +163,10 @@
           changed = true;
         }
         if (tb) {
-          if (tb.liga) D.liga = tb.liga;
-          if (tb.ucl) D.ucl = tb.ucl;
-          if (tb.t) D.tablesUpdatedAt = tb.t;
-          if (tb.source) D.dataSource = tb.source;
-          if (tb.ligaTime) D.ligaUpdatedAt = tb.ligaTime;
-          if (tb.uclTime) D.uclUpdatedAt = tb.uclTime;
+          var ltime = tb.ligaTime || tb.t, utime = tb.uclTime || tb.t;
+          if (tb.liga && ltime >= (Date.parse(D.ligaUpdatedAt) || Number(D.ligaUpdatedAt) || 0)) { D.liga = tb.liga; D.ligaUpdatedAt = ltime; }
+          if (tb.ucl && utime >= (Date.parse(D.uclUpdatedAt) || Number(D.uclUpdatedAt) || 0)) { D.ucl = tb.ucl; D.uclUpdatedAt = utime; }
+          if (tb.t >= (Date.parse(D.tablesUpdatedAt) || Number(D.tablesUpdatedAt) || 0)) { D.tablesUpdatedAt = tb.t; if (tb.source) D.dataSource = tb.source; }
           changed = true;
         }
         if (Array.isArray(idx.absences)) {

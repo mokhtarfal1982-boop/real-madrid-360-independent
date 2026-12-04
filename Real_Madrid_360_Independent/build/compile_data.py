@@ -243,7 +243,7 @@ def main(out_path):
     assert all(m["h"] in names and m["a"] in names for m in fm["matches"])
     liga, ucl = ft["liga"], ft["ucl"]
     matches = fm["matches"]
-    meta.update(matches=matches, dataSource=ft.get("source", "SportRadar"),
+    meta.update(matches=matches, matchesUpdatedAt=fm["updatedAt"], dataSource=ft.get("source", "SportRadar"),
                 tablesUpdatedAt=ft["updatedAt"], ligaUpdatedAt=ft.get("ligaUpdatedAt", ft["updatedAt"]),
                 uclUpdatedAt=ft.get("uclUpdatedAt", ft["updatedAt"]))
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
