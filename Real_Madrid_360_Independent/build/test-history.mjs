@@ -78,15 +78,20 @@ if (archive.checkedThrough === '2026-11-28') {
   assert(alaves, 'Alaves fixture missing');
   assert.equal(alaves.h, 'RMA');
   assert.equal(alaves.a, 'ALA');
-  const historicalPlatform = { ...platform, matches: platform.matches.map(m => {
-    if (Date.parse(m.d) <= novemberDate) return m;
+  const asOf = now => ({ ...platform, matches: platform.matches.map(m => {
+    if (Date.parse(m.d) <= now) return m;
     const { hs, as, goals, ...fixture } = m;
     return fixture;
-  }) };
-  assert.equal(upcomingFixture(historicalPlatform, club, novemberDate).a, 'ALA');
+  }) });
+  assert.equal(upcomingFixture(asOf(novemberDate), club, novemberDate).a, 'ALA');
   assert.equal(upcomingFixture({}, club, novemberDate).day, '2026-11-28');
-  assert.equal(upcomingFixture(platform, club, decemberDate).day, '2026-12-02');
-  assert.equal(upcomingFixture(platform, club, decemberDate).h, 'RSO');
+  assert.equal(upcomingFixture(asOf(decemberDate), club, decemberDate).day, '2026-12-02');
+  assert.equal(upcomingFixture(asOf(decemberDate), club, decemberDate).h, 'RSO');
+  // Regression: an actual completed fixture must stay completed in the live snapshot.
+  const sociedad = platform.matches.find(m => String(m.id) === '564855');
+  if (sociedad && Number.isInteger(sociedad.hs) && Number.isInteger(sociedad.as)) {
+    assert.equal(upcomingFixture(platform, club, Date.parse('2026-12-03T09:00:00Z')).day, '2026-12-06');
+  }
 }
 assert.equal(saudiDay(Date.parse('2026-11-28T21:15:00Z')), '2026-11-29');
 assert.equal(upcomingFixture({}, {}, 0), null);
