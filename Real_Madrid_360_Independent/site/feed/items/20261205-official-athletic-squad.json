@@ -1,0 +1,31 @@
+{
+  "id": "20261205-official-athletic-squad",
+  "title": "القائمة الرسمية لمواجهة أتلتيك بيلباو",
+  "summary": "24 لاعبا مع عودة إندريك وبيلينغهام.",
+  "body": [
+    "الحراسة: كورتوا، لونين، مايستري.",
+    "الدفاع: ميليتاو، هويسن، ترينت، كوكوريلا، كاريراس، روديغر، ميندي، دامفريس.",
+    "الوسط: بيلينغهام، كامافينغا، فالفيردي، تشواميني، غولر، بيرناردو، تياغو.",
+    "الهجوم: فينيسيوس، إندريك، مبابي، إيسبي، إبراهيم دياز، يان ديوماندي.",
+    "الغيابات: كوناتي وأسينسيو ورودريغو بحسب آس."
+  ],
+  "category": "official",
+  "contentType": "news",
+  "certainty": "official",
+  "source": "ريال مدريد",
+  "url": "https://www.realmadrid.com/ar-AE/news/football/first-team/squad-call/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026",
+  "date": "2026-12-05",
+  "publishedAt": "2026-12-05",
+  "sources": [
+    {
+      "label": "ريال مدريد",
+      "name": "ريال مدريد",
+      "url": "https://www.realmadrid.com/ar-AE/news/football/first-team/squad-call/convocatoria-del-real-madrid-frente-al-athletic-club-05-12-2026"
+    },
+    {
+      "label": "آس",
+      "name": "آس",
+      "url": "https://as.com/futbol/primera/endrick-si-konate-aun-no-f202612-n/"
+    }
+  ]
+}
