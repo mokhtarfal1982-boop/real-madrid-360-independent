@@ -1,7 +1,11 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-04T12:00:00Z",
+  "updatedAt": "2026-12-05T14:10:00Z",
   "news": [
+    "items/20261205-official-athletic-referees.json",
+    "items/20261205-mourinho-athletic-presser-announcement.json",
+    "items/20261204-official-athletic-training.json",
+    "items/20261204-official-copa-real-avila.json",
     "items/20261204-official-valverde-renewal-2031.json",
     "items/20261203-athletic-preparation.json",
     "items/20261203-bilbao-availability.json",
