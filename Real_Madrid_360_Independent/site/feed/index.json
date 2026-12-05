@@ -1,7 +1,9 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-05T14:10:00Z",
+  "updatedAt": "2026-12-05T17:13:00Z",
   "news": [
+    "items/20261205-mourinho-athletic-presser.json",
+    "items/20261205-terzic-athletic-presser.json",
     "items/20261205-official-athletic-referees.json",
     "items/20261205-mourinho-athletic-presser-announcement.json",
     "items/20261204-official-athletic-training.json",
