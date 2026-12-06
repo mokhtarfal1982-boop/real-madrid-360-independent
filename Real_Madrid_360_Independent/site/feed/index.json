@@ -1,6 +1,6 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-05T22:20:54Z",
+  "updatedAt": "2026-12-06T02:35:26Z",
   "news": [
     "items/20261205-official-athletic-squad.json",
     "items/20261205-official-getafe-date.json",
@@ -503,7 +503,8 @@
   ],
   "absences": [
     "absences/raul-asencio.json",
-    "absences/rodrygo.json"
+    "absences/rodrygo.json",
+    "absences/ibrahima-konate.json"
   ],
   "notes": [
     "notes/72478640.json"
