@@ -90,7 +90,9 @@ if (archive.checkedThrough === '2026-11-28') {
   // Regression: an actual completed fixture must stay completed in the live snapshot.
   const sociedad = platform.matches.find(m => String(m.id) === '564855');
   if (sociedad && Number.isInteger(sociedad.hs) && Number.isInteger(sociedad.as)) {
-    assert.equal(upcomingFixture(platform, club, Date.parse('2026-12-03T09:00:00Z')).day, '2026-12-06');
+    const afterSociedad = Date.parse('2026-12-03T09:00:00Z');
+    assert.equal(upcomingFixture(asOf(afterSociedad), club, afterSociedad).day, '2026-12-06');
+    assert.notEqual(upcomingFixture(platform, club, afterSociedad)?.day, '2026-12-02');
   }
 }
 assert.equal(saudiDay(Date.parse('2026-11-28T21:15:00Z')), '2026-11-29');
