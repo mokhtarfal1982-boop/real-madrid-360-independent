@@ -1,7 +1,16 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-06T02:35:26Z",
+  "updatedAt": "2026-12-07T10:16:00Z",
   "news": [
+    "items/20261207-official-arsenal-referees.json",
+    "items/20261207-mbappe-arsenal-doubt.json",
+    "items/20261206-mourinho-post-athletic.json",
+    "items/20261206-official-athletic-final.json",
+    "items/20261206-athletic-refereeing-review.json",
+    "items/20261206-athletic-tactical-analysis.json",
+    "items/20261206-official-athletic-lineup.json",
+    "items/20261206-arsenal-tottenham.json",
+    "items/20261206-athletic-player-reactions.json",
     "items/20261205-official-athletic-squad.json",
     "items/20261205-official-getafe-date.json",
     "items/20261205-mourinho-athletic-presser.json",
