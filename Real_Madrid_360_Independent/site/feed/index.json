@@ -1,7 +1,23 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-07T10:16:00Z",
+  "updatedAt": "2026-12-11T03:13:00Z",
   "news": [
+    "items/20261210-valverde-achilles-doubt.json",
+    "items/20261210-osasuna-training-availability.json",
+    "items/20261210-reuters-vinicius-mbappe-selection.json",
+    "items/20261210-sky-arsenal-tactical-analysis.json",
+    "items/20261210-mourinho-cbs-interview.json",
+    "items/20261210-arsenal-player-ratings.json",
+    "items/20261209-mourinho-post-arsenal.json",
+    "items/20261209-official-ucl-record.json",
+    "items/20261209-official-mourinho-200.json",
+    "items/20261209-arsenal-tactical-analysis.json",
+    "items/20261209-official-arsenal-final.json",
+    "items/20261209-official-arsenal-lineup.json",
+    "items/20261208-mourinho-pre-arsenal.json",
+    "items/20261208-official-arsenal-squad.json",
+    "items/20261208-official-perez-surgery.json",
+    "items/20261207-athletic-var-audio.json",
     "items/20261207-official-arsenal-referees.json",
     "items/20261207-mbappe-arsenal-doubt.json",
     "items/20261206-mourinho-post-athletic.json",
@@ -512,8 +528,7 @@
   ],
   "absences": [
     "absences/raul-asencio.json",
-    "absences/rodrygo.json",
-    "absences/ibrahima-konate.json"
+    "absences/rodrygo.json"
   ],
   "notes": [
     "notes/72478640.json"
