@@ -1,7 +1,8 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-11T03:13:00Z",
+  "updatedAt": "2026-12-11T15:36:34.659Z",
   "news": [
+    "items/20261211-official-osasuna-training.json",
     "items/20261210-valverde-achilles-doubt.json",
     "items/20261210-osasuna-training-availability.json",
     "items/20261210-reuters-vinicius-mbappe-selection.json",

@@ -105,7 +105,10 @@
     add(info, row('الملعب', R.venueOf(m)));
     if (m.tc) add(info, row('المنطقة الزمنية', 'توقيت السعودية'));
     var abs = R.absencesFor(m);
-    if (abs.length) add(info, row('يغيب', abs.map(function (a) { return a.name + (a.kind === 'suspended' ? ' (موقوف)' : ''); }).join('، ')));
+    var suspended = abs.filter(function (a) { return a.kind === 'suspended'; });
+    var injured = abs.filter(function (a) { return a.kind === 'injured'; });
+    if (suspended.length) add(info, row('يغيب للإيقاف', suspended.map(function (a) { return a.name; }).join('، ')));
+    if (injured.length) add(info, row('متابعة الإصابات', injured.map(function (a) { return a.name + ' (' + a.status + ')'; }).join('، ')));
     add(hero, info);
 
     var notes = m.notes || {};
