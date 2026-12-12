@@ -1,7 +1,11 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-12T00:10:00Z",
+  "updatedAt": "2026-12-12T15:43:35.798Z",
   "news": [
+    "items/20261212-official-osasuna-referees.json",
+    "items/20261212-official-osasuna-squad.json",
+    "items/20261212-mourinho-pre-osasuna.json",
+    "items/20261212-official-osasuna-opponent-squad.json",
     "items/20261211-official-osasuna-training.json",
     "items/20261211-official-diomande-mahou.json",
     "items/20261210-valverde-achilles-doubt.json",

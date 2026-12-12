@@ -1,10 +1,10 @@
 {
   "name": "راؤول أسينسيو",
   "kind": "injured",
-  "status": "تدرب منفردا على أرض الملعب",
-  "detail": "آخر تحديث رسمي: 11 ديسمبر. جاهزيته أمام أوساسونا لم تحسم بانتظار القائمة.",
+  "status": "خارج القائمة الرسمية أمام أوساسونا",
+  "detail": "غيابه عن هذه المباراة مؤكد من قائمة 12 ديسمبر، دون تحديد موعد العودة.",
   "source": {
     "label": "ريال مدريد الرسمي",
-    "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/entrenamientos/el-equipo-se-esta-entrenando-11-12-2026"
+    "url": "https://www.realmadrid.com/en-US/news/football/first-team/squad-call/convocatoria-del-real-madrid-contra-osasuna-12-12-2026"
   }
 }
