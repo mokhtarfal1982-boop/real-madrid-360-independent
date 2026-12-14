@@ -26,9 +26,14 @@
   function cleanMatch(m) {
     if (!m || typeof m !== 'object') return null;
     var id = idOf(m.id), t = typeof m.d === 'string' ? Date.parse(m.d) : NaN;
-    if (!id || (m.c !== 'liga' && m.c !== 'ucl') || isNaN(t)) return null;
+    if (!id || (m.c !== 'liga' && m.c !== 'ucl' && m.c !== 'cup') || isNaN(t)) return null;
     if (!CODE.test(m.h || '') || !CODE.test(m.a || '') || m.h === m.a || (m.h !== R.RM && m.a !== R.RM)) return null;
     var out = { id: id, c: m.c, d: m.d, h: m.h, a: m.a, tc: m.tc !== false };
+    if (m.c === 'cup') {
+      var detail = cleanNote(Object.assign({ match: id }, m.notes));
+      if (!detail || !detail.notes.round || !detail.notes.venue || !detail.notes.source) return null;
+      out.notes = detail.notes;
+    }
     var hasH = m.hs !== undefined && m.hs !== null, hasA = m.as !== undefined && m.as !== null;
     if (hasH !== hasA) return null;
     if (hasH) {
@@ -103,6 +108,7 @@
     if (!id) return null;
     var notes = {}, round = txt(n.round, 30), venue = txt(n.venue, 60), s = src(n.source);
     if (round) notes.round = round;
+    if (s) notes.source = s;
     if (venue) notes.venue = venue;
     if (s && Array.isArray(n.opponentAbsences)) {
       var list = n.opponentAbsences.map(function (x) { return txt(x, 120); }).filter(Boolean).slice(0, 10);
@@ -159,7 +165,7 @@
         if (m || notes.length) {
           var byId = {};
           notes.forEach(function (n) { byId[n.id] = n.notes; });
-          D.matches.forEach(function (x) { if (byId[x.id]) x.notes = byId[x.id]; else if (m) delete x.notes; });
+          D.matches.forEach(function (x) { if (byId[x.id]) x.notes = byId[x.id]; else if (m && x.c !== 'cup') delete x.notes; });
           changed = true;
         }
         if (tb) {

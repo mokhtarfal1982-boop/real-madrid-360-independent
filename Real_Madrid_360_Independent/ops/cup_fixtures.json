@@ -1,0 +1,22 @@
+{
+  "schema": "rm360-official-cup/1",
+  "verifiedAt": "2026-12-14T07:00:00Z",
+  "matches": [
+    {
+      "id": "2026121701",
+      "c": "cup",
+      "d": "2026-12-17T23:00:00+03:00",
+      "h": "AVI",
+      "a": "RMA",
+      "tc": true,
+      "notes": {
+        "round": "دور الـ32",
+        "venue": "ملعب أدولفو سواريز البلدي",
+        "source": {
+          "label": "الاتحاد الإسباني لكرة القدم",
+          "url": "https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa"
+        }
+      }
+    }
+  ]
+}

@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/rm360-data.yml'
       - 'Real_Madrid_360_Independent/ops/update_data.py'
+      - 'Real_Madrid_360_Independent/ops/cup_fixtures.py'
+      - 'Real_Madrid_360_Independent/ops/cup_fixtures.json'
       - 'Real_Madrid_360_Independent/site/feed/index.json'
   workflow_dispatch:
     inputs:

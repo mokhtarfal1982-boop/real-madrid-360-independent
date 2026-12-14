@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from collections import Counter
 from itertools import combinations
+from cup_fixtures import merge_cup
 AST=timezone(timedelta(hours=3))
 def read(p): return json.loads(Path(p).read_text())
 def stamp(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
@@ -96,13 +97,14 @@ def compute():
             if status in ['TIMED','IN_PLAY','PAUSED'] and stamp(x['d']) < datetime.now(timezone.utc)-timedelta(hours=5):
                 overdue.append(f'{fid}: {h}-{a} ({status}, kickoff {x["d"]})')
             matches.append(x)
+    matches,cup_verified=merge_cup(matches+[m for m in old.values() if m['c']=='cup'],read('ops/cup_fixtures.json'),names)
     check(set(old)<= {m['id'] for m in matches},'Existing fixtures missing')
     check(len(matches)<=90 and len({m['id'] for m in matches})==len(matches),'ID collision or excess fixtures')
     for a,b in combinations(matches,2):
         check(not ((a['c'],a['h'],a['a'])==(b['c'],b['h'],b['a']) and abs(stamp(a['d'])-stamp(b['d']))<=timedelta(hours=36)),'Duplicate fixture')
     tables['updatedAt']=max(dates,key=stamp)
     matches.sort(key=lambda m:(stamp(m['d']),m['id']))
-    newm={'schema':'rm360-matches/1','updatedAt':tables['updatedAt'],'matches':matches}
+    newm={'schema':'rm360-matches/1','updatedAt':max(stamp(tables['updatedAt']),cup_verified).isoformat(),'matches':matches}
     changes={}
     for p,new,olddata in [('site/feed/tables.json',tables,oldt),('site/feed/matches.json',newm,oldm),('ops/match_id_map.json',ids,read('ops/match_id_map.json'))]:
         if new!=olddata: changes[p]=dump(new)
