@@ -1,7 +1,10 @@
 {
   "schema": "rm360-feed/1",
-  "updatedAt": "2026-12-12T15:43:35.798Z",
+  "updatedAt": "2026-12-15T15:40:16.355Z",
   "news": [
+    "items/20261215-official-avila-training.json",
+    "items/20261213-official-osasuna-final.json",
+    "items/20261213-official-osasuna-lineup.json",
     "items/20261212-official-osasuna-referees.json",
     "items/20261212-official-osasuna-squad.json",
     "items/20261212-mourinho-pre-osasuna.json",
